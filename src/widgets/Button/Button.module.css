@@ -1,0 +1,46 @@
+.button_wrapper {
+  display: block;
+  width: 100%;
+}
+
+.button_wrapper button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #3425ff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  gap: 4px;
+}
+
+.button_wrapper button[type="submit"] {
+  padding: 8px 34px;
+}
+
+.button_wrapper button[type="button"] {
+  padding: 8px 12px;
+}
+
+.initialButton{
+  background-color: #8C88FF;
+  
+}
+
+.isLoading{
+  background-color: #110D8A;
+  color: white;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.disabled {
+  color: rgba(52, 37, 255, 0.5) !important;
+  background: #f6f8fa !important;
+  cursor: not-allowed !important;
+}
