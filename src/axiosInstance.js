@@ -1,6 +1,5 @@
 import axios from "axios";
 
-// CRA envs - only the base backend URL
 const BACKEND = process.env.REACT_APP_BACKEND_URL || "http://localhost:8080";
 
 const axiosInstance = axios.create({
@@ -9,6 +8,18 @@ const axiosInstance = axios.create({
     "Content-Type": "application/json",
     Accept: "application/json",
   },
+});
+
+// Attach Authorization: Bearer <token> if present
+axiosInstance.interceptors.request.use((config) => {
+  const token = localStorage.getItem("authToken");
+  const type = localStorage.getItem("authTokenType") || "Bearer";
+  if (token) {
+    config.headers.Authorization = `${type} ${token}`;
+  } else {
+    delete config.headers.Authorization;
+  }
+  return config;
 });
 
 // (Optional) console logging for development
