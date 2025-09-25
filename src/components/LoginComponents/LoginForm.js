@@ -7,7 +7,7 @@ import Checkbox from "../../widgets/Checkbox/Checkbox";
 import loginValidationSchema from "../loginValidationSchema";
 import { NavLink, useNavigate } from "react-router-dom";
 import { encryptAndManipulate } from "../encryptPassword";
-import { loginSubmit, getScreenPermissions} from "../../api/loginquery";
+import { loginSubmit, getScreenPermissions } from "../../api/loginquery";
 import PasswordInputBox from "../../widgets/Inputbox/PasswordInputBox";
 const LoginForm = () => {
   const navigate = useNavigate();
@@ -60,23 +60,20 @@ const LoginForm = () => {
       // --- success path ---
       if (resp && (resp.isLoginSuccess || resp.loginSuccess)) {
         console.log("[Login] success branch hit");
-
-        const response = await getScreenPermissions();
-        console.log("Screen Permissions: ", response);
-
-        setServerErrors({ emailId: null, password: null, general: null });
-
-        // NEW: read from jwt.accessToken / expiresAtEpochSeconds / tokenType
         const accessToken = resp?.jwt?.accessToken;
         const exp = resp?.jwt?.expiresAtEpochSeconds;
         const type = resp?.jwt?.tokenType;
 
-
-
         if (accessToken) {
+          // ⚠️ CRITICAL CHANGE: Save the token BEFORE making the next API call
           localStorage.setItem("authToken", accessToken);
           if (exp != null) localStorage.setItem("authTokenExp", String(exp));
           if (type) localStorage.setItem("authTokenType", type);
+
+          // Call the simple function that relies on the interceptor
+          console.log("Permissions method is called");
+          const response = await getScreenPermissions();
+          console.log("Screen Permissions: ", response);
         } else {
           console.warn("[Login] jwt.accessToken missing in response");
         }
@@ -84,7 +81,6 @@ const LoginForm = () => {
         if (resp?.empName) localStorage.setItem("empName", resp.empName);
         if (resp?.empId != null)
           localStorage.setItem("empId", String(resp.empId));
-
         console.log("[Login] navigating to /scopes");
         navigate("/scopes");
         return;
